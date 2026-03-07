@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleSense — AI Fashion Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── CURSOR ── -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ── NOISE OVERLAY ── -->
+  <div class="noise"></div>
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR NAV
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">SS</div>
+      <div class="logo-name">StyleSense<span>AI</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="sn-btn active" data-section="recommend">
+        <span class="sn-icon">◈</span>
+        <span class="sn-label">Recommend</span>
+      </button>
+      <button class="sn-btn" data-section="analyze">
+        <span class="sn-icon">◉</span>
+        <span class="sn-label">Analyze</span>
+      </button>
+      <button class="sn-btn" data-section="trends">
+        <span class="sn-icon">◊</span>
+        <span class="sn-label">Trends</span>
+      </button>
+      <button class="sn-btn" data-section="chat">
+        <span class="sn-icon">◎</span>
+        <span class="sn-label">Stylist Chat</span>
+      </button>
+    </nav>
+
+    <!-- AI Status Panel -->
+    <div class="ai-status" id="aiStatus">
+      <div class="as-title">AI Services</div>
+      <div class="as-row"><span class="dot" id="dot-gemini"></span> Gemini</div>
+      <div class="as-row"><span class="dot" id="dot-groq"></span> Groq</div>
+      <div class="as-row"><span class="dot" id="dot-hf"></span> HuggingFace</div>
+      <div class="as-row"><span class="dot" id="dot-ibm"></span> IBM Watsonx</div>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── TOP BAR ── -->
+    <header class="topbar">
+      <div class="topbar-title" id="topbarTitle">Outfit Recommender</div>
+      <div class="topbar-right">
+        <div class="provider-badge" id="providerBadge">AI Ready</div>
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════════════
+         SECTION: RECOMMEND
+    ════════════════════════════════════════ -->
+    <section class="page active" id="page-recommend">
+      <div class="page-hero">
+        <h1>Build Your <em>Signature Look</em></h1>
+        <p>Tell the AI about your style DNA — get a curated outfit in seconds.</p>
+      </div>
+
+      <div class="two-col">
+        <!-- LEFT: Form -->
+        <div class="form-card">
+          <form id="recommendForm">
+            <div class="field-group">
+              <label>Gender</label>
+              <div class="chip-row" data-name="gender">
+                <button type="button" class="chip" data-val="Men">Men</button>
+                <button type="button" class="chip" data-val="Women">Women</button>
+                <button type="button" class="chip" data-val="Non-binary">Non-binary</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Style Vibe</label>
+              <div class="chip-row" data-name="style_preference">
+                <button type="button" class="chip" data-val="Minimalist">Minimalist</button>
+                <button type="button" class="chip" data-val="Streetwear">Streetwear</button>
+                <button type="button" class="chip" data-val="Bohemian">Bohemian</button>
+                <button type="button" class="chip" data-val="Classic">Classic</button>
+                <button type="button" class="chip" data-val="Avant-garde">Avant-garde</button>
+                <button type="button" class="chip" data-val="Romantic">Romantic</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Occasion</label>
+              <div class="chip-row" data-name="occasion">
+                <button type="button" class="chip" data-val="Casual">Casual</button>
+                <button type="button" class="chip" data-val="Work">Work</button>
+                <button type="button" class="chip" data-val="Date Night">Date Night</button>
+                <button type="button" class="chip" data-val="Formal">Formal</button>
+                <button type="button" class="chip" data-val="Festival">Festival</button>
+                <button type="button" class="chip" data-val="Travel">Travel</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Body Type</label>
+              <div class="chip-row" data-name="body_type">
+                <button type="button" class="chip" data-val="Slim">Slim</button>
+                <button type="button" class="chip" data-val="Athletic">Athletic</button>
+                <button type="button" class="chip" data-val="Curvy">Curvy</button>
+                <button type="button" class="chip" data-val="Plus-size">Plus-size</button>
+                <button type="button" class="chip" data-val="Petite">Petite</button>
+                <button type="button" class="chip" data-val="Tall">Tall</button>
+              </div>
+            </div>
+
+            <div class="fg-row">
+              <div class="field-group">
+                <label>Color Palette</label>
+                <div class="chip-row" data-name="color_preference">
+                  <button type="button" class="chip" data-val="Neutrals">Neutrals</button>
+                  <button type="button" class="chip" data-val="Earth Tones">Earth Tones</button>
+                  <button type="button" class="chip" data-val="Bold Colors">Bold Colors</button>
+                  <button type="button" class="chip" data-val="Pastels">Pastels</button>
+                  <button type="button" class="chip" data-val="Monochrome">Mono</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Season</label>
+                <div class="chip-row" data-name="season">
+                  <button type="button" class="chip" data-val="Spring">Spring</button>
+                  <button type="button" class="chip" data-val="Summer">Summer</button>
+                  <button type="button" class="chip" data-val="Autumn">Autumn</button>
+                  <button type="button" class="chip" data-val="Winter">Winter</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Budget</label>
+              <div class="chip-row" data-name="budget">
+                <button type="button" class="chip" data-val="Under $100">Under $100</button>
+                <button type="button" class="chip" data-val="$100–$300">$100–$300</button>
+                <button type="button" class="chip" data-val="$300–$600">$300–$600</button>
+                <button type="button" class="chip" data-val="Luxury $600+">Luxury</button>
+              </div>
+            </div>
+
+            <!-- HuggingFace Tag Row -->
+            <div class="field-group hf-row">
+              <label>Describe your vibe <span class="badge-hf">HuggingFace AI Tags</span></label>
+              <div class="hf-input-row">
+                <input type="text" id="vibeInput" class="text-input" placeholder="e.g. I love cozy autumn looks with texture..." />
+                <button type="button" class="chip-btn" id="tagBtn">Tag →</button>
+              </div>
+              <div id="hfTags" class="hf-tags"></div>
+            </div>
+
+            <button type="submit" class="primary-btn" id="recommendBtn">
+              Generate My Look <span class="btn-arrow">→</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT: Result -->
+        <div class="result-card" id="recommendResult">
+          <div class="empty-state">
+            <div class="es-glyph">◈</div>
+            <p>Your AI-curated outfit will appear here</p>
+            <small>Fill in your preferences and hit Generate</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SECTION: ANALYZE
+    ════════════════════════════════════════ -->
+    <section class="page" id="page-analyze">
+      <div class="page-hero">
+        <h1>Image <em>Style Analysis</em></h1>
+        <p>Upload an outfit photo for AI-powered visual style feedback.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="form-card">
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="imageFile" accept="image/*" hidden />
+            <div class="uz-inner">
+              <div class="uz-icon">⬆</div>
+              <p class="uz-title">Drop photo here</p>
+              <p class="uz-sub">JPG, PNG, WEBP up to 10MB</p>
+            </div>
+          </div>
+          <div id="previewWrap" style="display:none">
+            <img id="imgPreview" class="img-preview" alt="Preview" />
+            <button class="primary-btn" id="analyzeBtn" style="margin-top:1.5rem">
+              Analyze This Look <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="result-card" id="analyzeResult">
+          <div class="empty-state">
+            <div class="es-glyph">◉</div>
+            <p>Upload a photo to receive instant AI style analysis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SECTION: TRENDS
+    ════════════════════════════════════════ -->
+    <section class="page" id="page-trends">
+      <div class="page-hero">
+        <h1>What's <em>Trending</em> Now</h1>
+        <p>AI-powered fashion intelligence from runway to street.</p>
+      </div>
+
+      <div class="trends-bar">
+        <div class="chip-row" data-name="trend_cat" id="trendCatGroup">
+          <button type="button" class="chip active" data-val="general">All Fashion</button>
+          <button type="button" class="chip" data-val="menswear">Menswear</button>
+          <button type="button" class="chip" data-val="womenswear">Womenswear</button>
+          <button type="button" class="chip" data-val="streetwear">Streetwear</button>
+          <button type="button" class="chip" data-val="luxury">Luxury</button>
+        </div>
+        <button class="primary-btn sm" id="loadTrendsBtn">Load Trends →</button>
+      </div>
+
+      <div id="trendsGrid" class="trends-grid">
+        <div class="empty-state full">
+          <div class="es-glyph">◊</div>
+          <p>Select a category and click Load Trends</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SECTION: CHAT
+    ════════════════════════════════════════ -->
+    <section class="page" id="page-chat">
+      <div class="page-hero">
+        <h1>Your Personal <em>AI Stylist</em></h1>
+        <p>Ask anything — outfit ideas, styling rules, trend questions.</p>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="chat-window" id="chatWindow">
+          <div class="cm ai">
+            <div class="cm-avatar">SS</div>
+            <div class="cm-bubble">
+              Hey! I'm your StyleSense AI stylist, powered by Groq + Gemini. 
+              Ask me anything — what to wear for an interview, how to style wide-leg trousers, 
+              or what colors are trending right now. Let's make you look amazing! ✨
+            </div>
+          </div>
+        </div>
+        <div class="chat-bar">
+          <input id="chatInput" class="chat-input" type="text" placeholder="Ask your AI stylist anything…" />
+          <button id="chatSend" class="chat-send-btn">Send ↗</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /app-shell -->
+
+  <!-- ── LOADING SCREEN ── -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="ls-inner">
+      <div class="ls-ring"></div>
+      <p class="ls-text" id="lsText">Curating your look…</p>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
